@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.4/jquery.min.js"></script>
+
+    <style>
+        body {
+            background: black;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        #rocket {
+            width: 8px;
+            height: 30px;
+            background: white;
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+        }
+
+        #burst {
+            width: 20px;
+            height: 20px;
+            background: yellow;
+            border-radius: 50%;
+            position: absolute;
+            display: none;
+        }
+    </style>
+
+    <script>
+        $(document).ready(function () {
+
+            $("button").click(function () {
+
+                $("#rocket").animate({
+                    bottom: "250px"   // rocket stops in middle
+                }, 1500, function () {
+
+                    let rocketPos = $("#rocket").position();
+
+                    $("#rocket").hide();
+
+                    $("#burst")
+                        .css({
+                            top: rocketPos.top,
+                            left: rocketPos.left
+                        })
+                        .show()
+                        .animate({
+                            width: "120px",
+                            height: "120px",
+                            marginLeft: "-50px",
+                            marginTop: "-50px",
+                            opacity: 0
+                        }, 1200, function () {
+                            $(this).hide();
+                        });
+
+                });
+
+            });
+
+        });
+    </script>
+
+</head>
+
+<body>
+
+    <button>Launch Firecracker</button>
+
+    <div id="rocket"></div>
+    <div id="burst"></div>
+
+</body>
+
+</html>
